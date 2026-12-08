@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Corinthia&family=Inter:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500&family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Corinthia&family=Inter:wght@400&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -81,18 +81,19 @@
 
   <main id="main">
     <!-- 1. Hero -->
-    <section class="hero" id="top">
-      <h1 class="display hero__title">
+    <section class="hero" id="top" data-nav="light">
+      <div class="trail" aria-hidden="true"></div>
+      <h1 class="display hero__title blend">
         <span data-fr="L’art" data-en="The art">L’art</span>
         <span data-fr="du" data-en="of the">du</span>
         <span>Fade</span>
       </h1>
-      <a class="btn" href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
-      <p class="label hero__line" data-fr="Barbier · Moncton · Deux salons" data-en="Barber · Moncton · Two shops">Barbier · Moncton · Deux salons</p>
+      <a class="btn hero__btn" href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
+      <p class="label hero__line blend" data-fr="Barbier · Moncton · Deux salons" data-en="Barber · Moncton · Two shops">Barbier · Moncton · Deux salons</p>
     </section>
 
     <!-- 2. Marquee + photo -->
-    <section class="marquee" aria-labelledby="marquee-title">
+    <section class="marquee" data-nav="dark" aria-labelledby="marquee-title">
       <h2 class="sr-only" id="marquee-title" data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</h2>
       <div class="marquee__band" aria-hidden="true">
         <div class="marquee__track">
@@ -112,7 +113,7 @@
     </section>
 
     <!-- 3. Choisis ton fade -->
-    <section class="section fades" id="fades" aria-labelledby="fades-title">
+    <section class="section fades" data-nav="light" id="fades" aria-labelledby="fades-title">
       <h2 class="display section__title" id="fades-title" data-fr="Choisis ton fade" data-en="Pick your fade">Choisis ton fade</h2>
       <div class="fades__list" role="group" data-fr-aria-label="Types de fade" data-en-aria-label="Fade types" aria-label="Types de fade">
         <button class="fade" type="button" style="--a:80%;--b:96%" aria-pressed="false" aria-controls="fade-desc"
@@ -145,7 +146,7 @@
     </section>
 
     <!-- 4. Services -->
-    <section class="section services" id="services" aria-labelledby="services-title">
+    <section class="section services" data-nav="dark" id="services" aria-labelledby="services-title">
       <h2 class="display section__title" id="services-title" data-fr="Services" data-en="Services">Services</h2>
       <div class="collage">
         <article class="piece piece--coupe">
@@ -204,7 +205,7 @@
     </section>
 
     <!-- 5. Salons -->
-    <section class="section salons" id="salons" aria-labelledby="salons-title">
+    <section class="section salons" data-nav="light" id="salons" aria-labelledby="salons-title">
       <h2 class="display section__title" id="salons-title" data-fr="Deux salons" data-en="Two shops">Deux salons</h2>
       <div class="salons__grid">
         <div class="salon">
@@ -230,19 +231,19 @@
     </section>
 
     <!-- 6. Avis -->
-    <section class="section reviews" aria-labelledby="reviews-title">
+    <section class="section reviews" data-nav="dark" aria-labelledby="reviews-title">
       <h2 class="display reviews__score" id="reviews-title" data-fr="4,8" data-en="4.8">4,8</h2>
       <a class="label-link" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+Barbershop+Moncton" target="_blank" rel="noopener" data-fr="Sur Google — près de 500 avis" data-en="On Google — nearly 500 reviews">Sur Google — près de 500 avis</a>
     </section>
 
     <!-- 7. Final -->
-    <section class="section final" aria-labelledby="final-title">
+    <section class="section final" data-nav="light" aria-labelledby="final-title">
       <p class="final__kicker" id="final-title" data-fr="Prochaine étape" data-en="Next step">Prochaine étape</p>
       <a class="display final__cta" href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-nav="light">
     <div class="footer__cols">
       <nav data-fr-aria-label="Pied de page" data-en-aria-label="Footer" aria-label="Pied de page">
         <a href="#fades" data-fr="Fades" data-en="Fades">Fades</a>

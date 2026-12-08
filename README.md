@@ -39,6 +39,15 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.1 — Corrections éditoriales (décembre 2026)
+- Hero : traînée de photos qui suit la souris (7 photos dans `images/trail/`, en WebP de 15 à 41 Ko, préchargées). Elle est coupée au toucher et avec `prefers-reduced-motion`.
+- Le titre, la ligne du hero et la navbar en haut de page s'inversent (`mix-blend-mode: difference`) quand une photo passe dessous. Le bouton Réserver reste au-dessus.
+- Bodoni Moda en `opsz` 11 et graisse 500 pour que les traits fins restent visibles en grand.
+- Navbar : en dehors du haut du hero, fond ivoire ou noir selon la section (`data-nav`), avec une bordure basse.
+- Photos plus claires : `saturate(.85) contrast(1.05) brightness(1.08)`.
+- Deux couleurs de séparation : pierre #E4DED1 (Salons) et bordeaux #5C1A1B (Avis, bande au-dessus du pied de page).
+- Corrigé : le grand « RÉSERVER » final débordait à 360 px. Les 15 px signalés sur desktop étaient la barre de défilement, pas un débordement.
+
 ### v2 — Refonte éditoriale (décembre 2026)
 - Nouvelle direction : ivoire et noir uniquement, plus aucun accent laiton, zéro border-radius.
 - Typo : Bodoni Moda (titres), Archivo étendu (navigation, boutons, labels), Inter (texte), Corinthia (logo).
