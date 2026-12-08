@@ -204,8 +204,8 @@ const BOOKING_URL_MAIN = "#";
   const coarse = window.matchMedia("(pointer: coarse)").matches;
 
   if (trail && !coarse && !reduceMotion) {
-    const STEP = 100;
-    const MAX_VISIBLE = 4;
+    const STEP = 180;
+    const MAX_VISIBLE = 1;
     const pool = [];
     const visible = [];
     let next = 0;
@@ -234,7 +234,10 @@ const BOOKING_URL_MAIN = "#";
       pool.push(item);
     }
 
-    function hide(item) { item.el.classList.remove("is-on"); }
+    function hide(item, leaving) {
+      item.el.classList.toggle("is-leaving", !!leaving);
+      item.el.classList.remove("is-on");
+    }
 
     function show(x, y) {
       const item = pool[next];
@@ -243,6 +246,7 @@ const BOOKING_URL_MAIN = "#";
       if (i !== -1) visible.splice(i, 1);
       item.el.style.zIndex = String(++z);
       item.el.style.transform = "translate3d(" + (x - item.w / 2) + "px," + (y - item.h / 2) + "px,0)";
+      item.el.classList.remove("is-leaving");
       item.el.classList.add("is-on");
       visible.push(item);
       while (visible.length > MAX_VISIBLE) hide(visible.shift());
@@ -266,7 +270,7 @@ const BOOKING_URL_MAIN = "#";
 
     hero.addEventListener("pointerleave", function () {
       last = null;
-      while (visible.length) hide(visible.shift());
+      while (visible.length) hide(visible.shift(), true);
     });
   }
 

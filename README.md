@@ -39,6 +39,12 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.2 — Effet photo du hero
+- Une seule photo visible à la fois : la précédente disparaît en 200 ms. Nouvelle photo tous les 180 px de déplacement.
+- La photo passe par-dessus le titre et la ligne du hero, qui redeviennent #151515 sans blend. Le bouton Réserver reste au-dessus.
+- `mix-blend-mode: difference` + `grayscale(1)` gardés seulement sur la navbar transparente en haut du hero.
+- Sortie de la souris : la photo s'efface en 400 ms.
+
 ### v2.1 — Corrections éditoriales (décembre 2026)
 - Hero : traînée de photos qui suit la souris (7 photos dans `images/trail/`, en WebP de 15 à 41 Ko, préchargées). Elle est coupée au toucher et avec `prefers-reduced-motion`.
 - Le titre, la ligne du hero et la navbar en haut de page s'inversent (`mix-blend-mode: difference`) quand une photo passe dessous. Le bouton Réserver reste au-dessus.
