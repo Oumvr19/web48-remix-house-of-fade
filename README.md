@@ -39,6 +39,12 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.3 — Effet photo du hero refait
+- Une seule photo visible : la précédente est masquée immédiatement (`visibility: hidden`), même en mouvement rapide. Nouvelle photo tous les 180 px, limitée aux bords du hero.
+- Calques : fond ivoire, photo, texte noir, copie ivoire du texte découpée au rectangle de la photo (`clip-path: inset()`, recalculée à chaque frame tant qu'une photo est visible), bouton Réserver au-dessus. Plus aucun `mix-blend-mode` dans le hero.
+- La copie est régénérée au changement de langue et recalée au redimensionnement. Elle est en `aria-hidden`, sans id, sans bouton, avec un `<div>` à la place du `<h1>`.
+- Sortie de la souris : photo et copie s'effacent ensemble en 300 ms.
+
 ### v2.2 — Effet photo du hero
 - Une seule photo visible à la fois : la précédente disparaît en 200 ms. Nouvelle photo tous les 180 px de déplacement.
 - La photo passe par-dessus le titre et la ligne du hero, qui redeviennent #151515 sans blend. Le bouton Réserver reste au-dessus.

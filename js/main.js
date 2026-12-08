@@ -56,6 +56,7 @@ const BOOKING_URL_MAIN = "#";
     });
 
     updateFadeDesc();
+    document.dispatchEvent(new CustomEvent("hof:lang"));
   }
 
   document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
@@ -198,20 +199,25 @@ const BOOKING_URL_MAIN = "#";
     }
   }
 
-  /* ---------- Traînée de photos dans le hero ---------- */
+  /* ---------- Photos qui suivent le curseur dans le hero ----------
+     Calques : photo → texte noir → copie ivoire du texte, découpée (clip-path)
+     au rectangle de la photo → bouton. Le texte est noir sur l'ivoire et
+     ivoire sur la photo, sans mix-blend-mode. */
   const hero = document.getElementById("top");
   const trail = hero ? hero.querySelector(".trail") : null;
+  const content = hero ? hero.querySelector(".hero__content") : null;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
 
-  if (trail && !coarse && !reduceMotion) {
+  if (trail && content && !coarse && !reduceMotion) {
     const STEP = 180;
-    const MAX_VISIBLE = 1;
+    const HIDDEN = "inset(100%)";
     const pool = [];
-    const visible = [];
     let next = 0;
-    let z = 0;
+    let active = null;
     let last = null;
-    let pending = null;
+    let copy = null;
+    let raf = null;
+    let leaveTimer = null;
 
     for (let i = 1; i <= 7; i++) {
       const img = new Image();
@@ -221,35 +227,132 @@ const BOOKING_URL_MAIN = "#";
       img.decoding = "async";
       img.className = "trail__img";
       const item = { el: img, w: 300, h: 200 };
-      img.addEventListener("load", function () {
+      const size = function () {
         const portrait = img.naturalHeight > img.naturalWidth;
         item.w = portrait ? 240 : 300;
         item.h = portrait ? 320 : 200;
         img.style.width = item.w + "px";
         img.style.height = item.h + "px";
-      });
+      };
       img.style.width = "300px";
       img.style.height = "200px";
+      if (img.complete && img.naturalWidth) size();
+      else img.addEventListener("load", size);
       trail.appendChild(img);
       pool.push(item);
     }
 
-    function hide(item, leaving) {
-      item.el.classList.toggle("is-leaving", !!leaving);
-      item.el.classList.remove("is-on");
+    /* Copie ivoire du conteneur texte, superposée à l'original */
+    function placeCopy() {
+      if (!copy) return;
+      const h = hero.getBoundingClientRect();
+      const r = content.getBoundingClientRect();
+      copy.style.left = (r.left - h.left) + "px";
+      copy.style.top = (r.top - h.top) + "px";
+      copy.style.width = r.width + "px";
+      copy.style.height = r.height + "px";
+    }
+
+    function buildCopy() {
+      const c = content.cloneNode(true);
+      c.removeAttribute("id");
+      c.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+
+      // Bouton retiré ; un bloc vide de même taille garde la mise en page identique.
+      const btn = content.querySelector(".hero__btn");
+      c.querySelectorAll(".hero__btn").forEach(function (el) {
+        const gap = document.createElement("span");
+        gap.style.display = "block";
+        gap.style.width = (btn ? btn.offsetWidth : 0) + "px";
+        gap.style.height = (btn ? btn.offsetHeight : 0) + "px";
+        el.replaceWith(gap);
+      });
+
+      // <h1> → <div> avec les mêmes classes : un seul h1 dans la page.
+      c.querySelectorAll("h1").forEach(function (h1) {
+        const div = document.createElement("div");
+        div.className = h1.className;
+        div.innerHTML = h1.innerHTML;
+        h1.replaceWith(div);
+      });
+
+      c.classList.add("hero__copy");
+      c.setAttribute("aria-hidden", "true");
+
+      if (copy) {
+        c.style.clipPath = copy.style.clipPath || HIDDEN;
+        if (copy.classList.contains("is-leaving")) c.classList.add("is-leaving");
+        copy.replaceWith(c);
+      } else {
+        c.style.clipPath = HIDDEN;
+        hero.appendChild(c);
+      }
+      copy = c;
+      placeCopy();
+    }
+
+    function clip() {
+      if (!active || !copy) return;
+      const i = active.el.getBoundingClientRect();
+      const c = copy.getBoundingClientRect();
+      const t = Math.max(0, i.top - c.top);
+      const r = Math.max(0, c.right - i.right);
+      const b = Math.max(0, c.bottom - i.bottom);
+      const l = Math.max(0, i.left - c.left);
+      copy.style.clipPath = "inset(" + t + "px " + r + "px " + b + "px " + l + "px)";
+    }
+
+    // Boucle rAF : tourne tant qu'une image est visible (suit aussi le scroll).
+    function loop() {
+      if (!active) { raf = null; return; }
+      clip();
+      raf = requestAnimationFrame(loop);
+    }
+    function startLoop() {
+      if (raf === null) raf = requestAnimationFrame(loop);
+    }
+
+    function cancelLeave() {
+      if (leaveTimer === null) return;
+      clearTimeout(leaveTimer);
+      leaveTimer = null;
+      if (active) active.el.classList.remove("is-leaving");
+      if (copy) copy.classList.remove("is-leaving");
     }
 
     function show(x, y) {
+      cancelLeave();
       const item = pool[next];
       next = (next + 1) % pool.length;
-      const i = visible.indexOf(item);
-      if (i !== -1) visible.splice(i, 1);
-      item.el.style.zIndex = String(++z);
-      item.el.style.transform = "translate3d(" + (x - item.w / 2) + "px," + (y - item.h / 2) + "px,0)";
-      item.el.classList.remove("is-leaving");
+
+      // Une seule image : la précédente est masquée avant d'afficher la nouvelle.
+      if (active && active !== item) active.el.classList.remove("is-on", "is-leaving");
+
+      const maxX = Math.max(0, hero.clientWidth - item.w);
+      const maxY = Math.max(0, hero.clientHeight - item.h);
+      const left = Math.min(maxX, Math.max(0, x - item.w / 2));
+      const top = Math.min(maxY, Math.max(0, y - item.h / 2));
+      item.el.style.transform = "translate3d(" + left + "px," + top + "px,0)";
       item.el.classList.add("is-on");
-      visible.push(item);
-      while (visible.length > MAX_VISIBLE) hide(visible.shift());
+      active = item;
+      clip();
+      startLoop();
+    }
+
+    function leave() {
+      last = null;
+      if (!active || leaveTimer !== null) return;
+      active.el.classList.add("is-leaving");
+      if (copy) copy.classList.add("is-leaving");
+      leaveTimer = setTimeout(function () {
+        leaveTimer = null;
+        if (active) active.el.classList.remove("is-on", "is-leaving");
+        active = null;
+        if (copy) {
+          copy.style.clipPath = HIDDEN;
+          copy.classList.remove("is-leaving");
+        }
+      }, 300);
     }
 
     hero.addEventListener("pointermove", function (e) {
@@ -260,18 +363,14 @@ const BOOKING_URL_MAIN = "#";
       if (!last) { last = { x: x, y: y }; return; }
       if (Math.hypot(x - last.x, y - last.y) < STEP) return;
       last = { x: x, y: y };
-      if (pending === null) {
-        pending = requestAnimationFrame(function () {
-          pending = null;
-          show(last.x, last.y);
-        });
-      }
+      show(x, y);
     });
+    hero.addEventListener("pointerleave", leave);
 
-    hero.addEventListener("pointerleave", function () {
-      last = null;
-      while (visible.length) hide(visible.shift(), true);
-    });
+    buildCopy();
+    document.addEventListener("hof:lang", buildCopy);
+    if ("ResizeObserver" in window) new ResizeObserver(buildCopy).observe(content);
+    window.addEventListener("resize", placeCopy);
   }
 
   setLang(lang);
