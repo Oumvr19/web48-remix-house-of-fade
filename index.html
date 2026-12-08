@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-fr="House of Fade — Barbier à Moncton" data-en="House of Fade — Barbershop in Moncton">House of Fade — Barbier à Moncton</title>
   <meta name="description" data-fr-content="Fades, coupes, barbe et rasage à Moncton. Deux salons : Humphrey St et Main St. Concept non officiel par Web48." data-en-content="Fades, haircuts, beards and shaves in Moncton. Two shops: Humphrey St and Main St. Unofficial concept by Web48." content="Fades, coupes, barbe et rasage à Moncton. Deux salons : Humphrey St et Main St. Concept non officiel par Web48.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#F5F5F0">
+  <link rel="icon" href="data:,">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="House of Fade — Barbier à Moncton">
+  <meta property="og:title" content="House of Fade — L’art du fade">
   <meta property="og:description" content="Fades, coupes, barbe et rasage à Moncton. Concept non officiel par Web48.">
   <meta property="og:image" content="https://oumvr19.github.io/web48-remix-house-of-fade/images/hero.jpg">
   <meta property="og:image:width" content="1600">
@@ -20,207 +21,247 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
-  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Corinthia&family=Inter:wght@400&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#main" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 
+  <!-- Navigation -->
   <header class="nav">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#top">House of Fade</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-fr-aria-label="Menu" data-en-aria-label="Menu" aria-label="Menu">
-        <span></span><span></span>
-      </button>
-      <nav class="nav__menu" id="nav-menu" data-fr-aria-label="Navigation principale" data-en-aria-label="Main navigation" aria-label="Navigation principale">
-        <a href="#fades" data-fr="Fades" data-en="Fades">Fades</a>
-        <a href="#services" data-fr="Services" data-en="Services">Services</a>
-        <a href="#salons" data-fr="Salons" data-en="Shops">Salons</a>
-        <button class="nav__lang" type="button" data-lang-toggle lang="en" data-fr="EN" data-en="FR" data-fr-aria-label="English version" data-en-aria-label="Version française" aria-label="English version">EN</button>
-        <a class="btn btn--small" href="#reserver" data-booking data-fr="Réserver" data-en="Book">Réserver</a>
-      </nav>
+    <a class="logo" href="#top">House of Fade</a>
+
+    <nav class="nav__center" data-fr-aria-label="Navigation principale" data-en-aria-label="Main navigation" aria-label="Navigation principale">
+      <a href="#fades" data-fr="Fades" data-en="Fades">Fades</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="#services" data-fr="Services" data-en="Services">Services</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="#salons" data-fr="Salons" data-en="Shops">Salons</a>
+    </nav>
+
+    <div class="nav__right">
+      <span class="nav__label" data-fr="Réserver" data-en="Book">Réserver</span>
+      <a href="#salons" data-booking="humphrey" data-fr-aria-label="Réserver à Humphrey St" data-en-aria-label="Book at Humphrey St" aria-label="Réserver à Humphrey St">Humphrey</a>
+      <a href="#salons" data-booking="main" data-fr-aria-label="Réserver à Main St" data-en-aria-label="Book at Main St" aria-label="Réserver à Main St">Main St</a>
+      <button class="lang" type="button" data-lang-toggle data-fr="EN" data-en="FR" data-fr-aria-label="EN — English version" data-en-aria-label="FR — Version française" aria-label="EN — English version">EN</button>
+    </div>
+
+    <div class="nav__mobile">
+      <a href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-fr="Menu" data-en="Menu">Menu</button>
     </div>
   </header>
+
+  <!-- Menu mobile plein écran -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-fr-aria-label="Menu" data-en-aria-label="Menu" aria-label="Menu" hidden>
+    <div class="menu__top">
+      <span class="logo logo--dark" aria-hidden="true">House of Fade</span>
+      <button class="menu__close" type="button" data-fr-aria-label="Fermer le menu" data-en-aria-label="Close menu" aria-label="Fermer le menu">×</button>
+    </div>
+    <nav class="menu__links" data-fr-aria-label="Navigation principale" data-en-aria-label="Main navigation" aria-label="Navigation principale">
+      <a href="#fades" data-fr="Fades" data-en="Fades">Fades</a>
+      <a href="#services" data-fr="Services" data-en="Services">Services</a>
+      <a href="#salons" data-fr="Salons" data-en="Shops">Salons</a>
+    </nav>
+    <div class="menu__bottom">
+      <div>
+        <p class="label">Humphrey St</p>
+        <p>1 Humphrey St, Moncton</p>
+        <a class="label-link" href="#salons" data-booking="humphrey" data-fr="Réserver" data-en="Book">Réserver</a>
+      </div>
+      <div>
+        <p class="label">Main St</p>
+        <p>290 Main St, Moncton</p>
+        <a class="label-link" href="#salons" data-booking="main" data-fr="Réserver" data-en="Book">Réserver</a>
+      </div>
+      <button class="lang label-link" type="button" data-lang-toggle data-fr="English" data-en="Français" lang="en">English</button>
+    </div>
+  </div>
 
   <main id="main">
     <!-- 1. Hero -->
     <section class="hero" id="top">
-      <div class="hero__text">
-        <h1 class="hero__title">
-          <span class="hero__eyebrow">House of Fade</span>
-          <span class="hero__word" aria-hidden="true">FADE</span>
-        </h1>
-        <p class="hero__lead" data-fr="Barbier à Moncton." data-en="Barbershop in Moncton.">Barbier à Moncton.</p>
-        <p class="actions">
-          <a class="btn" href="#reserver" data-booking data-fr="Réserver" data-en="Book">Réserver</a>
-          <a class="link" href="tel:+15068723233" data-fr="Appeler" data-en="Call">Appeler</a>
-        </p>
+      <h1 class="display hero__title">
+        <span data-fr="L’art" data-en="The art">L’art</span>
+        <span data-fr="du" data-en="of the">du</span>
+        <span>Fade</span>
+      </h1>
+      <a class="btn" href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
+      <p class="label hero__line" data-fr="Barbier · Moncton · Deux salons" data-en="Barber · Moncton · Two shops">Barbier · Moncton · Deux salons</p>
+    </section>
+
+    <!-- 2. Marquee + photo -->
+    <section class="marquee" aria-labelledby="marquee-title">
+      <h2 class="sr-only" id="marquee-title" data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</h2>
+      <div class="marquee__band" aria-hidden="true">
+        <div class="marquee__track">
+          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
+          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
+          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
+          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
+        </div>
       </div>
-      <picture class="hero__media">
+      <picture class="marquee__photo photo">
         <source srcset="images/hero.webp" type="image/webp">
-        <img src="images/hero.jpg" width="1600" height="2400" fetchpriority="high" decoding="async"
+        <img src="images/hero.jpg" width="1600" height="2400" loading="lazy" decoding="async"
              alt="Barbier passant la tondeuse sur la nuque d'un client."
              data-fr-alt="Barbier passant la tondeuse sur la nuque d'un client."
              data-en-alt="Barber running clippers along a client's neckline.">
       </picture>
     </section>
 
-    <!-- 2. Choisis ton fade -->
-    <section class="section section--white fades" id="fades" aria-labelledby="fades-title">
-      <h2 class="title" id="fades-title" data-fr="Choisis ton fade." data-en="Pick your fade.">Choisis ton fade.</h2>
+    <!-- 3. Choisis ton fade -->
+    <section class="section fades" id="fades" aria-labelledby="fades-title">
+      <h2 class="display section__title" id="fades-title" data-fr="Choisis ton fade" data-en="Pick your fade">Choisis ton fade</h2>
       <div class="fades__list" role="group" data-fr-aria-label="Types de fade" data-en-aria-label="Fade types" aria-label="Types de fade">
-        <button class="fade" type="button" style="--a:50%;--b:68%" aria-pressed="false" aria-controls="fade-desc"
-          data-desc-fr="Dégradé jusqu'à la peau. Net et contrasté."
-          data-desc-en="Blended down to the skin. Clean and sharp.">
-          <span class="fade__bar"></span><span class="fade__name">Skin</span>
+        <button class="fade" type="button" style="--a:80%;--b:96%" aria-pressed="false" aria-controls="fade-desc"
+          data-desc-fr="Seulement aux tempes et à la nuque. Intemporel."
+          data-desc-en="Only at the temples and neckline. Timeless.">
+          <span class="fade__bar"></span><span class="fade__name">Taper</span>
         </button>
-        <button class="fade" type="button" style="--a:64%;--b:90%" aria-pressed="false" aria-controls="fade-desc"
+        <button class="fade" type="button" style="--a:62%;--b:84%" aria-pressed="false" aria-controls="fade-desc"
           data-desc-fr="Commence juste au-dessus des oreilles. Discret."
           data-desc-en="Starts just above the ears. Subtle.">
           <span class="fade__bar"></span><span class="fade__name">Low</span>
         </button>
-        <button class="fade" type="button" style="--a:44%;--b:76%" aria-pressed="true" aria-controls="fade-desc"
+        <button class="fade" type="button" style="--a:44%;--b:70%" aria-pressed="true" aria-controls="fade-desc"
           data-desc-fr="À mi-hauteur. L'équilibre parfait."
           data-desc-en="Halfway up. The perfect balance.">
           <span class="fade__bar"></span><span class="fade__name">Mid</span>
         </button>
-        <button class="fade" type="button" style="--a:20%;--b:56%" aria-pressed="false" aria-controls="fade-desc"
+        <button class="fade" type="button" style="--a:26%;--b:54%" aria-pressed="false" aria-controls="fade-desc"
           data-desc-fr="Haut sur les côtés, pour un contraste marqué."
           data-desc-en="High on the sides, for bold contrast.">
           <span class="fade__bar"></span><span class="fade__name">High</span>
         </button>
-        <button class="fade" type="button" style="--a:84%;--b:100%" aria-pressed="false" aria-controls="fade-desc"
-          data-desc-fr="Seulement aux tempes et à la nuque. Intemporel."
-          data-desc-en="Only at the temples and neckline. Timeless.">
-          <span class="fade__bar"></span><span class="fade__name">Taper</span>
+        <button class="fade" type="button" style="--a:12%;--b:30%" aria-pressed="false" aria-controls="fade-desc"
+          data-desc-fr="Dégradé jusqu'à la peau. Net et contrasté."
+          data-desc-en="Blended down to the skin. Clean and sharp.">
+          <span class="fade__bar"></span><span class="fade__name">Skin</span>
         </button>
       </div>
       <p class="fades__desc" id="fade-desc" aria-live="polite">À mi-hauteur. L'équilibre parfait.</p>
     </section>
 
-    <!-- 3. Services -->
-    <section class="section section--gray services" id="services" aria-labelledby="services-title">
-      <h2 class="title" id="services-title" data-fr="Services." data-en="Services.">Services.</h2>
-
-      <article class="service">
-        <picture class="service__media">
-          <source srcset="images/coupe.webp" type="image/webp">
-          <img src="images/coupe.jpg" width="1600" height="1067" loading="lazy" decoding="async"
-               alt="Tondeuse sur la nuque d'un client, vue de dos."
-               data-fr-alt="Tondeuse sur la nuque d'un client, vue de dos."
-               data-en-alt="Clippers on a client's neckline, seen from behind.">
-        </picture>
-        <div class="service__text">
-          <h3 data-fr="Coupe" data-en="Haircut">Coupe</h3>
+    <!-- 4. Services -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <h2 class="display section__title" id="services-title" data-fr="Services" data-en="Services">Services</h2>
+      <div class="collage">
+        <article class="piece piece--coupe">
+          <picture class="photo">
+            <source srcset="images/coupe.webp" type="image/webp">
+            <img src="images/coupe.jpg" width="1600" height="1067" loading="lazy" decoding="async"
+                 alt="Tondeuse sur la nuque d'un client, vue de dos."
+                 data-fr-alt="Tondeuse sur la nuque d'un client, vue de dos."
+                 data-en-alt="Clippers on a client's neckline, seen from behind.">
+          </picture>
+          <h3 class="piece__name" data-fr="Coupe" data-en="Haircut">Coupe</h3>
           <p data-fr="Ciseaux ou tondeuse, selon ton style." data-en="Scissors or clippers, to suit your style.">Ciseaux ou tondeuse, selon ton style.</p>
-        </div>
-      </article>
+        </article>
 
-      <article class="service service--reverse">
-        <picture class="service__media">
-          <source srcset="images/fade.webp" type="image/webp">
-          <img src="images/fade.jpg" width="1200" height="1800" loading="lazy" decoding="async"
-               alt="Barbier qui finit un fade sur un client."
-               data-fr-alt="Barbier qui finit un fade sur un client."
-               data-en-alt="Barber finishing a client's fade.">
-        </picture>
-        <div class="service__text">
-          <h3>Fade</h3>
+        <article class="piece piece--fade">
+          <picture class="photo">
+            <source srcset="images/fade.webp" type="image/webp">
+            <img src="images/fade.jpg" width="1200" height="1800" loading="lazy" decoding="async"
+                 alt="Barbier qui finit un fade sur un client."
+                 data-fr-alt="Barbier qui finit un fade sur un client."
+                 data-en-alt="Barber finishing a client's fade.">
+          </picture>
+          <h3 class="piece__name">Fade</h3>
           <p data-fr="Un dégradé précis, du skin au taper." data-en="A precise fade, from skin to taper.">Un dégradé précis, du skin au taper.</p>
-        </div>
-      </article>
+        </article>
 
-      <article class="service">
-        <picture class="service__media">
-          <source srcset="images/barbe.webp" type="image/webp">
-          <img src="images/barbe.jpg" width="1600" height="1067" loading="lazy" decoding="async"
-               alt="Client renversé dans le fauteuil pendant la taille de sa barbe."
-               data-fr-alt="Client renversé dans le fauteuil pendant la taille de sa barbe."
-               data-en-alt="Client leaning back in the chair while his beard is trimmed.">
-        </picture>
-        <div class="service__text">
-          <h3 data-fr="Barbe" data-en="Beard">Barbe</h3>
+        <article class="piece piece--barbe">
+          <picture class="photo">
+            <source srcset="images/barbe.webp" type="image/webp">
+            <img src="images/barbe.jpg" width="1600" height="1067" loading="lazy" decoding="async"
+                 alt="Client renversé dans le fauteuil pendant la taille de sa barbe."
+                 data-fr-alt="Client renversé dans le fauteuil pendant la taille de sa barbe."
+                 data-en-alt="Client leaning back in the chair while his beard is trimmed.">
+          </picture>
+          <h3 class="piece__name" data-fr="Barbe" data-en="Beard">Barbe</h3>
           <p data-fr="Taillée, sculptée, lignes nettes." data-en="Trimmed, shaped, crisp lines.">Taillée, sculptée, lignes nettes.</p>
-        </div>
-      </article>
+        </article>
 
-      <article class="service service--reverse">
-        <picture class="service__media">
-          <source srcset="images/rasage.webp" type="image/webp">
-          <img src="images/rasage.jpg" width="1200" height="1798" loading="lazy" decoding="async"
-               alt="Rasoir droit qui dessine la ligne au-dessus de l'oreille."
-               data-fr-alt="Rasoir droit qui dessine la ligne au-dessus de l'oreille."
-               data-en-alt="Straight razor cutting the line above the ear.">
-        </picture>
-        <div class="service__text">
-          <h3 data-fr="Rasage" data-en="Shave">Rasage</h3>
+        <article class="piece piece--rasage">
+          <picture class="photo">
+            <source srcset="images/rasage.webp" type="image/webp">
+            <img src="images/rasage.jpg" width="1200" height="1798" loading="lazy" decoding="async"
+                 alt="Rasoir droit qui dessine la ligne au-dessus de l'oreille."
+                 data-fr-alt="Rasoir droit qui dessine la ligne au-dessus de l'oreille."
+                 data-en-alt="Straight razor cutting the line above the ear.">
+          </picture>
+          <h3 class="piece__name" data-fr="Rasage" data-en="Shave">Rasage</h3>
           <p data-fr="Serviette chaude et rasoir droit." data-en="Hot towel and straight razor.">Serviette chaude et rasoir droit.</p>
-        </div>
-      </article>
+        </article>
 
-      <article class="service service--solo">
-        <div class="service__text">
-          <h3 data-fr="Rasage de tête" data-en="Head shave">Rasage de tête</h3>
+        <article class="piece piece--tete">
+          <h3 class="piece__name" data-fr="Rasage de tête" data-en="Head shave">Rasage de tête</h3>
           <p data-fr="Lisse, de la nuque au front." data-en="Smooth, from neckline to forehead.">Lisse, de la nuque au front.</p>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
-    <!-- 4. Salons -->
-    <section class="section section--white salons" id="salons" aria-labelledby="salons-title">
-      <h2 class="title" id="salons-title" data-fr="Deux salons." data-en="Two shops.">Deux salons.</h2>
+    <!-- 5. Salons -->
+    <section class="section salons" id="salons" aria-labelledby="salons-title">
+      <h2 class="display section__title" id="salons-title" data-fr="Deux salons" data-en="Two shops">Deux salons</h2>
       <div class="salons__grid">
         <div class="salon">
-          <h3>Humphrey St</h3>
-          <p>1 Humphrey St, Moncton<br><a class="salon__tel" href="tel:+15068723233">506-872-3233</a></p>
-          <p class="salon__links">
-            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+Barbershop+1+Humphrey+St+Moncton+NB" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a>
-            <a class="link" href="tel:+15068723233" data-fr="Appeler" data-en="Call">Appeler</a>
-            <a class="link" href="https://www.google.com/search?q=House+of+Fade+Barbershop+1+Humphrey+St+Moncton+hours" target="_blank" rel="noopener" data-fr="Voir les heures" data-en="See hours">Voir les heures</a>
+          <h3 class="display salon__name">Humphrey St</h3>
+          <p>1 Humphrey St, Moncton<br><a href="tel:+15068723233">506-872-3233</a></p>
+          <p class="salon__actions">
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+Barbershop+1+Humphrey+St+Moncton+NB" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a>
+            <a class="btn btn--line" href="tel:+15068723233" data-fr="Appeler" data-en="Call">Appeler</a>
+            <a class="btn" href="tel:+15068723233" data-booking="humphrey" data-fr="Réserver" data-en="Book">Réserver</a>
           </p>
+          <a class="label-link" href="https://www.google.com/search?q=House+of+Fade+Barbershop+1+Humphrey+St+Moncton+hours" target="_blank" rel="noopener" data-fr="Voir les heures" data-en="See hours">Voir les heures</a>
         </div>
         <div class="salon">
-          <h3>Main St</h3>
-          <p>290 Main St, Moncton<br><span class="muted">House of Fade 2.0</span></p>
-          <p class="salon__links">
-            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+2.0+290+Main+St+Moncton+NB" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a>
-            <a class="link" href="https://www.google.com/search?q=House+of+Fade+2.0+290+Main+St+Moncton+hours" target="_blank" rel="noopener" data-fr="Voir les heures" data-en="See hours">Voir les heures</a>
+          <h3 class="display salon__name">Main St</h3>
+          <p>290 Main St, Moncton<br>House of Fade 2.0</p>
+          <p class="salon__actions">
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+2.0+290+Main+St+Moncton+NB" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a>
+            <a class="btn" href="#salons" data-booking="main" data-fr="Réserver" data-en="Book">Réserver</a>
           </p>
+          <a class="label-link" href="https://www.google.com/search?q=House+of+Fade+2.0+290+Main+St+Moncton+hours" target="_blank" rel="noopener" data-fr="Voir les heures" data-en="See hours">Voir les heures</a>
         </div>
       </div>
     </section>
 
-    <!-- 5. Avis -->
-    <section class="section section--white reviews" aria-labelledby="reviews-title">
-      <h2 class="reviews__score" id="reviews-title" data-fr="4,8" data-en="4.8">4,8</h2>
-      <p class="lead">
-        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+Barbershop+Moncton" target="_blank" rel="noopener" data-fr="sur Google, près de 500 avis" data-en="on Google, from nearly 500 reviews">sur Google, près de 500 avis</a>
-      </p>
+    <!-- 6. Avis -->
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <h2 class="display reviews__score" id="reviews-title" data-fr="4,8" data-en="4.8">4,8</h2>
+      <a class="label-link" href="https://www.google.com/maps/search/?api=1&amp;query=House+of+Fade+Barbershop+Moncton" target="_blank" rel="noopener" data-fr="Sur Google — près de 500 avis" data-en="On Google — nearly 500 reviews">Sur Google — près de 500 avis</a>
     </section>
 
-    <!-- 6. Réserver -->
-    <section class="section section--black book" id="reserver" aria-labelledby="book-title">
-      <h2 class="title" id="book-title" data-fr="Ta prochaine coupe." data-en="Your next cut.">Ta prochaine coupe.</h2>
-      <p class="actions">
-        <a class="btn" href="#reserver" data-booking data-fr="Réserver" data-en="Book">Réserver</a>
-      </p>
-      <picture class="book__media">
-        <source srcset="images/reserver.webp" type="image/webp">
-        <img src="images/reserver.jpg" width="1200" height="1800" loading="lazy" decoding="async"
-             alt="Profil d'un homme avec une coupe fraîche."
-             data-fr-alt="Profil d'un homme avec une coupe fraîche."
-             data-en-alt="Profile of a man with a fresh cut.">
-      </picture>
+    <!-- 7. Final -->
+    <section class="section final" aria-labelledby="final-title">
+      <p class="final__kicker" id="final-title" data-fr="Prochaine étape" data-en="Next step">Prochaine étape</p>
+      <a class="display final__cta" href="#salons" data-booking="general" data-fr="Réserver" data-en="Book">Réserver</a>
     </section>
   </main>
 
   <footer class="footer">
-    <p data-fr="Concept non officiel réalisé par Web48. Non affilié à House of Fade Barbershop. Photos : Unsplash." data-en="Unofficial concept by Web48. Not affiliated with House of Fade Barbershop. Photos: Unsplash.">Concept non officiel réalisé par Web48. Non affilié à House of Fade Barbershop. Photos : Unsplash.</p>
+    <div class="footer__cols">
+      <nav data-fr-aria-label="Pied de page" data-en-aria-label="Footer" aria-label="Pied de page">
+        <a href="#fades" data-fr="Fades" data-en="Fades">Fades</a>
+        <a href="#services" data-fr="Services" data-en="Services">Services</a>
+        <a href="#salons" data-fr="Salons" data-en="Shops">Salons</a>
+      </nav>
+      <div>
+        <p>Humphrey St — 1 Humphrey St</p>
+        <a href="tel:+15068723233">506-872-3233</a>
+        <p>Main St — 290 Main St</p>
+      </div>
+      <div>
+        <p data-fr="Concept par Web48" data-en="Concept by Web48">Concept par Web48</p>
+        <p data-fr="Non affilié à House of Fade Barbershop" data-en="Not affiliated with House of Fade Barbershop">Non affilié à House of Fade Barbershop</p>
+        <p data-fr="Photos : Unsplash" data-en="Photos: Unsplash">Photos : Unsplash</p>
+      </div>
+    </div>
+    <p class="footer__legal" data-fr="© 2026 — Concept non officiel" data-en="© 2026 — Unofficial concept">© 2026 — Concept non officiel</p>
   </footer>
-
-  <a class="btn sticky-book" href="#reserver" data-booking data-fr="Réserver" data-en="Book">Réserver</a>
 
   <script src="js/main.js" defer></script>
 </body>
