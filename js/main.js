@@ -159,5 +159,116 @@ const BOOKING_URL_MAIN = "#";
     });
   }
 
+
+  /* ---------- Navbar : transparente en haut du hero, puis claire ou sombre ---------- */
+  const nav = document.querySelector(".nav");
+  const themed = document.querySelectorAll("[data-nav]");
+  let navTheme = "light";
+  let navObserver = null;
+
+  function paintNav() {
+    const top = window.scrollY <= 40;
+    nav.classList.toggle("is-top", top);
+    nav.classList.toggle("is-dark", !top && navTheme === "dark");
+  }
+
+  function watchNav() {
+    if (navObserver) navObserver.disconnect();
+    const h = nav.offsetHeight;
+    // bande de 1px juste sous la navbar
+    navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) navTheme = entry.target.getAttribute("data-nav");
+      });
+      paintNav();
+    }, { rootMargin: "-" + h + "px 0px -" + Math.max(0, window.innerHeight - h - 1) + "px 0px" });
+    themed.forEach(function (el) { navObserver.observe(el); });
+  }
+
+  if (nav) {
+    paintNav();
+    window.addEventListener("scroll", paintNav, { passive: true });
+    if ("IntersectionObserver" in window) {
+      watchNav();
+      let t;
+      window.addEventListener("resize", function () {
+        clearTimeout(t);
+        t = setTimeout(watchNav, 150);
+      });
+    }
+  }
+
+  /* ---------- Traînée de photos dans le hero ---------- */
+  const hero = document.getElementById("top");
+  const trail = hero ? hero.querySelector(".trail") : null;
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+
+  if (trail && !coarse && !reduceMotion) {
+    const STEP = 100;
+    const MAX_VISIBLE = 4;
+    const pool = [];
+    const visible = [];
+    let next = 0;
+    let z = 0;
+    let last = null;
+    let pending = null;
+
+    for (let i = 1; i <= 7; i++) {
+      const img = new Image();
+      img.src = "images/trail/trail-" + i + ".webp";
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.decoding = "async";
+      img.className = "trail__img";
+      const item = { el: img, w: 300, h: 200 };
+      img.addEventListener("load", function () {
+        const portrait = img.naturalHeight > img.naturalWidth;
+        item.w = portrait ? 240 : 300;
+        item.h = portrait ? 320 : 200;
+        img.style.width = item.w + "px";
+        img.style.height = item.h + "px";
+      });
+      img.style.width = "300px";
+      img.style.height = "200px";
+      trail.appendChild(img);
+      pool.push(item);
+    }
+
+    function hide(item) { item.el.classList.remove("is-on"); }
+
+    function show(x, y) {
+      const item = pool[next];
+      next = (next + 1) % pool.length;
+      const i = visible.indexOf(item);
+      if (i !== -1) visible.splice(i, 1);
+      item.el.style.zIndex = String(++z);
+      item.el.style.transform = "translate3d(" + (x - item.w / 2) + "px," + (y - item.h / 2) + "px,0)";
+      item.el.classList.add("is-on");
+      visible.push(item);
+      while (visible.length > MAX_VISIBLE) hide(visible.shift());
+    }
+
+    hero.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      if (!last) { last = { x: x, y: y }; return; }
+      if (Math.hypot(x - last.x, y - last.y) < STEP) return;
+      last = { x: x, y: y };
+      if (pending === null) {
+        pending = requestAnimationFrame(function () {
+          pending = null;
+          show(last.x, last.y);
+        });
+      }
+    });
+
+    hero.addEventListener("pointerleave", function () {
+      last = null;
+      while (visible.length) hide(visible.shift());
+    });
+  }
+
   setLang(lang);
 })();
