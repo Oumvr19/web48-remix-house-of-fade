@@ -289,10 +289,25 @@ section, footer { scroll-margin-top: 96px; }
   top: 0;
   object-fit: cover;
   visibility: hidden;
+  opacity: 0;
+  scale: 1.04;
   pointer-events: none;
-  will-change: transform;
+  will-change: opacity, transform;
 }
-.trail__img.is-on { visibility: visible; }
+/* Fondu croisé : position via `translate` (JS), animation sur opacity + scale */
+.trail__img.is-prep { visibility: visible; transition: none; }
+.trail__img.is-on {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition: opacity .7s cubic-bezier(.16, 1.08, .38, .98), scale .7s cubic-bezier(.16, 1.08, .38, .98);
+}
+.trail__img.is-out {
+  visibility: visible;
+  opacity: 0;
+  scale: 1;
+  transition: opacity .5s cubic-bezier(.16, 1.08, .38, .98);
+}
 
 .hero__copy {
   position: absolute;
@@ -304,9 +319,6 @@ section, footer { scroll-margin-top: 96px; }
   pointer-events: none;
   clip-path: inset(100%);
 }
-
-.trail__img.is-leaving,
-.hero__copy.is-leaving { opacity: 0; transition: opacity .3s ease; }
 .hero__title { font-size: clamp(56px, 9vw, 140px); }
 .hero__title span { display: block; }
 

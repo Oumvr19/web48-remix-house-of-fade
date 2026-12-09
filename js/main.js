@@ -210,6 +210,8 @@ const BOOKING_URL_MAIN = "#";
 
   if (trail && content && !coarse && !reduceMotion) {
     const STEP = 180;
+    const MIN_GAP = 120;
+    const LERP = 0.18;
     const HIDDEN = "inset(100%)";
     const pool = [];
     let next = 0;
@@ -217,7 +219,11 @@ const BOOKING_URL_MAIN = "#";
     let last = null;
     let copy = null;
     let raf = null;
-    let leaveTimer = null;
+    let outgoing = null;
+    let inset = null;
+    let copyOpacity = 0;
+    let z = 0;
+    let lastShow = 0;
 
     for (let i = 1; i <= 7; i++) {
       const img = new Image();
@@ -226,7 +232,10 @@ const BOOKING_URL_MAIN = "#";
       img.setAttribute("aria-hidden", "true");
       img.decoding = "async";
       img.className = "trail__img";
-      const item = { el: img, w: 300, h: 200 };
+      const item = { el: img, w: 300, h: 200, outTimer: 0 };
+      img.addEventListener("transitionend", function (e) {
+        if (e.propertyName === "opacity" && img.classList.contains("is-out")) finishOut(item);
+      });
       const size = function () {
         const portrait = img.naturalHeight > img.naturalWidth;
         item.w = portrait ? 240 : 300;
@@ -281,7 +290,7 @@ const BOOKING_URL_MAIN = "#";
 
       if (copy) {
         c.style.clipPath = copy.style.clipPath || HIDDEN;
-        if (copy.classList.contains("is-leaving")) c.classList.add("is-leaving");
+        c.style.opacity = copy.style.opacity;
         copy.replaceWith(c);
       } else {
         c.style.clipPath = HIDDEN;
@@ -291,68 +300,101 @@ const BOOKING_URL_MAIN = "#";
       placeCopy();
     }
 
-    function clip() {
-      if (!active || !copy) return;
-      const i = active.el.getBoundingClientRect();
+    /* Valeurs de l'inset interpolées à chaque frame vers le rectangle de l'image */
+    function targetInset(item) {
+      const i = item.el.getBoundingClientRect();
       const c = copy.getBoundingClientRect();
-      const t = Math.max(0, i.top - c.top);
-      const r = Math.max(0, c.right - i.right);
-      const b = Math.max(0, c.bottom - i.bottom);
-      const l = Math.max(0, i.left - c.left);
-      copy.style.clipPath = "inset(" + t + "px " + r + "px " + b + "px " + l + "px)";
+      return [
+        Math.max(0, i.top - c.top),
+        Math.max(0, c.right - i.right),
+        Math.max(0, c.bottom - i.bottom),
+        Math.max(0, i.left - c.left)
+      ];
     }
 
-    // Boucle rAF : tourne tant qu'une image est visible (suit aussi le scroll).
-    function loop() {
-      if (!active) { raf = null; return; }
-      clip();
-      raf = requestAnimationFrame(loop);
+    function opacityOf(item) {
+      return item ? parseFloat(getComputedStyle(item.el).opacity) || 0 : 0;
     }
+
+    // Boucle rAF : tourne tant qu'une image est à l'écran (suit aussi le scroll).
+    function frame() {
+      const lead = active || outgoing;
+      if (!lead) {
+        raf = null;
+        inset = null;
+        copyOpacity = 0;
+        if (copy) {
+          copy.style.clipPath = HIDDEN;
+          copy.style.opacity = "";
+        }
+        return;
+      }
+      if (copy) {
+        const target = targetInset(lead);
+        if (!inset) inset = target;
+        else for (let k = 0; k < 4; k++) inset[k] += (target[k] - inset[k]) * LERP;
+        copy.style.clipPath = "inset(" + inset.map(function (v) { return v.toFixed(2) + "px"; }).join(" ") + ")";
+        // L'opacité suit l'image : apparition, puis sortie du hero. Pendant un fondu croisé
+        // elle ne redescend pas (sinon le texte ivoire clignote entre deux images).
+        copyOpacity = active && outgoing
+          ? Math.max(copyOpacity, opacityOf(active))
+          : opacityOf(lead);
+        copy.style.opacity = String(copyOpacity);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
     function startLoop() {
-      if (raf === null) raf = requestAnimationFrame(loop);
+      if (raf === null) raf = requestAnimationFrame(frame);
     }
 
-    function cancelLeave() {
-      if (leaveTimer === null) return;
-      clearTimeout(leaveTimer);
-      leaveTimer = null;
-      if (active) active.el.classList.remove("is-leaving");
-      if (copy) copy.classList.remove("is-leaving");
+    // Fin du fondu de sortie : l'image est masquée (visibility: hidden).
+    function finishOut(item) {
+      clearTimeout(item.outTimer);
+      item.el.classList.remove("is-out");
+      if (outgoing === item) outgoing = null;
+    }
+
+    function startOut(item) {
+      if (outgoing && outgoing !== item) finishOut(outgoing); // jamais plus de 2 images
+      item.el.classList.remove("is-on");
+      item.el.classList.add("is-out");
+      outgoing = item;
+      clearTimeout(item.outTimer);
+      item.outTimer = setTimeout(function () { finishOut(item); }, 560); // filet si transitionend ne vient pas
     }
 
     function show(x, y) {
-      cancelLeave();
       const item = pool[next];
       next = (next + 1) % pool.length;
 
-      // Une seule image : la précédente est masquée avant d'afficher la nouvelle.
-      if (active && active !== item) active.el.classList.remove("is-on", "is-leaving");
+      if (outgoing === item) finishOut(item);
+      if (active && active !== item) startOut(active);
 
       const maxX = Math.max(0, hero.clientWidth - item.w);
       const maxY = Math.max(0, hero.clientHeight - item.h);
       const left = Math.min(maxX, Math.max(0, x - item.w / 2));
       const top = Math.min(maxY, Math.max(0, y - item.h / 2));
-      item.el.style.transform = "translate3d(" + left + "px," + top + "px,0)";
-      item.el.classList.add("is-on");
+
+      const el = item.el;
+      clearTimeout(item.outTimer);
+      el.classList.remove("is-on", "is-out");
+      el.style.translate = left + "px " + top + "px";
+      el.style.zIndex = String(++z); // la nouvelle image est toujours au-dessus
+      el.classList.add("is-prep");   // opacité 0, échelle 1.04, sans transition
+      void el.offsetWidth;
+      el.classList.remove("is-prep");
+      el.classList.add("is-on");     // → opacité 1, échelle 1
       active = item;
-      clip();
       startLoop();
     }
 
     function leave() {
       last = null;
-      if (!active || leaveTimer !== null) return;
-      active.el.classList.add("is-leaving");
-      if (copy) copy.classList.add("is-leaving");
-      leaveTimer = setTimeout(function () {
-        leaveTimer = null;
-        if (active) active.el.classList.remove("is-on", "is-leaving");
-        active = null;
-        if (copy) {
-          copy.style.clipPath = HIDDEN;
-          copy.classList.remove("is-leaving");
-        }
-      }, 300);
+      if (!active) return;
+      startOut(active); // image et copie s'effacent ensemble (500 ms)
+      active = null;
+      startLoop();
     }
 
     hero.addEventListener("pointermove", function (e) {
@@ -362,6 +404,9 @@ const BOOKING_URL_MAIN = "#";
       const y = e.clientY - r.top;
       if (!last) { last = { x: x, y: y }; return; }
       if (Math.hypot(x - last.x, y - last.y) < STEP) return;
+      const now = performance.now();
+      if (now - lastShow < MIN_GAP) return;
+      lastShow = now;
       last = { x: x, y: y };
       show(x, y);
     });

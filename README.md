@@ -39,6 +39,13 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.4 — Transition fluide entre les photos du hero
+- Fondu croisé : la nouvelle photo apparaît en 700 ms (opacité 0 → 1, échelle 1.04 → 1), l'ancienne s'efface en 500 ms puis passe en `visibility: hidden`. Deux photos au plus, la plus récente au-dessus.
+- Animations sur opacity et transform uniquement (position via `translate`, zoom via `scale`).
+- Le texte ivoire glisse vers la nouvelle photo (clip-path interpolé à chaque frame). Son opacité ne retombe pas pendant un fondu.
+- Délai minimum de 120 ms entre deux photos, en plus du seuil de 180 px.
+- Sortie du hero : photo et texte ivoire s'effacent ensemble en 500 ms.
+
 ### v2.3 — Effet photo du hero refait
 - Une seule photo visible : la précédente est masquée immédiatement (`visibility: hidden`), même en mouvement rapide. Nouvelle photo tous les 180 px, limitée aux bords du hero.
 - Calques : fond ivoire, photo, texte noir, copie ivoire du texte découpée au rectangle de la photo (`clip-path: inset()`, recalculée à chaque frame tant qu'une photo est visible), bouton Réserver au-dessus. Plus aucun `mix-blend-mode` dans le hero.
