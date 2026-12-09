@@ -39,6 +39,13 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.5 — Marquee
+- La photo passe derrière le texte ivoire, avec un voile noir à 15 % pour le contraste.
+- Deux lignes : « COUPE NETTE. LIGNES PRÉCISES. » vers la gauche, « FADES · BARBES · RASAGES » (EN : « FADES · BEARDS · SHAVES ») vers la droite, un peu plus lentement, de part et d'autre du centre de la photo.
+- Texte en Bodoni Moda clamp(56px, 8vw, 128px). Photo à 38vw (520 px max), ratio 4/5.
+- Parallaxe : la photo défile à 0,85× la vitesse du scroll, boucle rAF active seulement quand la section est visible.
+- Pause au survol. Avec `prefers-reduced-motion` : ni défilement ni parallaxe, texte statique et centré.
+
 ### v2.4 — Transition fluide entre les photos du hero
 - Fondu croisé : la nouvelle photo apparaît en 700 ms (opacité 0 → 1, échelle 1.04 → 1), l'ancienne s'efface en 500 ms puis passe en `visibility: hidden`. Deux photos au plus, la plus récente au-dessus.
 - Animations sur opacity et transform uniquement (position via `translate`, zoom via `scale`).

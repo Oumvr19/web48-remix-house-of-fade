@@ -97,14 +97,7 @@
     <!-- 2. Marquee + photo -->
     <section class="marquee" data-nav="dark" aria-labelledby="marquee-title">
       <h2 class="sr-only" id="marquee-title" data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</h2>
-      <div class="marquee__band" aria-hidden="true">
-        <div class="marquee__track">
-          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
-          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
-          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
-          <span data-fr="Coupe nette. Lignes précises. — " data-en="Clean cut. Sharp lines. — ">Coupe nette. Lignes précises. — </span>
-        </div>
-      </div>
+      <p class="sr-only" data-fr="Fades, barbes, rasages." data-en="Fades, beards, shaves.">Fades, barbes, rasages.</p>
       <picture class="marquee__photo photo">
         <source srcset="images/hero.webp" type="image/webp">
         <img src="images/hero.jpg" width="1600" height="2400" loading="lazy" decoding="async"
@@ -112,6 +105,22 @@
              data-fr-alt="Barbier passant la tondeuse sur la nuque d'un client."
              data-en-alt="Barber running clippers along a client's neckline.">
       </picture>
+      <div class="marquee__band marquee__band--top" aria-hidden="true">
+        <div class="marquee__track">
+          <span data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</span>
+          <span data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</span>
+          <span data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</span>
+          <span data-fr="Coupe nette. Lignes précises." data-en="Clean cut. Sharp lines.">Coupe nette. Lignes précises.</span>
+        </div>
+      </div>
+      <div class="marquee__band marquee__band--bottom" aria-hidden="true">
+        <div class="marquee__track marquee__track--reverse">
+          <span data-fr="Fades · barbes · rasages" data-en="Fades · beards · shaves">Fades · barbes · rasages</span>
+          <span data-fr="Fades · barbes · rasages" data-en="Fades · beards · shaves">Fades · barbes · rasages</span>
+          <span data-fr="Fades · barbes · rasages" data-en="Fades · beards · shaves">Fades · barbes · rasages</span>
+          <span data-fr="Fades · barbes · rasages" data-en="Fades · beards · shaves">Fades · barbes · rasages</span>
+        </div>
+      </div>
     </section>
 
     <!-- 3. Choisis ton fade -->

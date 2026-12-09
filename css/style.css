@@ -322,23 +322,47 @@ section, footer { scroll-margin-top: 96px; }
 .hero__title { font-size: clamp(56px, 9vw, 140px); }
 .hero__title span { display: block; }
 
-/* 2. Marquee */
+/* 2. Marquee — calques : fond → photo → texte ivoire */
 .marquee {
   position: relative;
   overflow: hidden;
   overflow: clip;
   background: var(--ink);
   color: var(--ivory);
-  padding: clamp(72px, 10vw, 140px) var(--gutter);
+  padding: clamp(96px, 12vw, 160px) var(--gutter);
+}
+
+.marquee__photo {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 38vw);
+  margin: 0 auto;
+  background: var(--black);
+  will-change: transform;
+}
+.marquee__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; }
+/* Voile pour garantir le contraste du texte ivoire */
+.marquee__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15));
 }
 
 .marquee__band {
   position: absolute;
-  inset: 50% 0 auto 0;
-  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  z-index: 2;
   overflow: hidden;
   overflow: clip;
+  pointer-events: none;
 }
+/* Ligne 1 au-dessus du centre de la photo, ligne 2 en dessous */
+.marquee__band--top { bottom: 50%; margin-bottom: .04em; }
+.marquee__band--bottom { top: 50%; margin-top: .04em; }
+.marquee__band--top,
+.marquee__band--bottom { font-size: clamp(56px, 8vw, 128px); }
 
 .marquee__track {
   display: flex;
@@ -346,26 +370,29 @@ section, footer { scroll-margin-top: 96px; }
   font-family: var(--serif);
   font-weight: 500;
   font-variation-settings: "opsz" 11;
-  font-size: clamp(72px, 13vw, 200px);
+  font-size: inherit;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
   animation: marquee 40s linear infinite;
 }
-.marquee__track span { padding-right: .3em; }
+.marquee__track--reverse { animation-duration: 39s; animation-direction: reverse; }
+.marquee__track span::after { content: "—"; padding: 0 .3em; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 
-.marquee__photo {
-  position: relative;
-  z-index: 1;
-  width: min(520px, 72vw);
-  margin: 0 auto;
-  background: var(--black);
+@media (prefers-reduced-motion: reduce) {
+  /* Texte statique dans le flux, photo centrée derrière : la section s'adapte à la hauteur du texte */
+  .marquee__photo { position: absolute; top: 50%; left: 50%; translate: -50% -50%; }
+  .marquee__band { position: relative; margin: 0; }
+  .marquee__band--top { margin-bottom: .08em; }
+  .marquee__track { width: auto; justify-content: center; white-space: normal; text-align: center; line-height: .95; }
+  .marquee__track span:not(:first-child) { display: none; }
+  .marquee__track span::after { content: none; }
 }
-.marquee__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; }
 
 /* Photos : même désaturation légère pour toute la série */
 .photo img, .trail__img { filter: saturate(.85) contrast(1.05) brightness(1.08); }
