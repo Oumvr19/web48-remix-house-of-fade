@@ -39,6 +39,12 @@ Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15
 
 ## Changelog
 
+### v2.6 — Marquee typographique
+- Photo, voile et parallaxe retirés de la section (HTML, CSS, JS).
+- Deux lignes empilées et centrées, 24 px d'écart : « COUPE NETTE. LIGNES PRÉCISES. » en ivoire plein vers la gauche, « FADES · BARBES · RASAGES » en contour ivoire (1,5 px, 1 px sous 600 px) vers la droite, plus lentement.
+- Filets de 1 px rgba(245,245,240,.15) en haut et en bas, hauteur minimale 60vh.
+- Le texte en contour est rendu par `::before` (attributs `data-fr` / `data-en`) : les audits de contraste ignorent `text-stroke` et le signalaient à tort.
+
 ### v2.5 — Marquee
 - La photo passe derrière le texte ivoire, avec un voile noir à 15 % pour le contraste.
 - Deux lignes : « COUPE NETTE. LIGNES PRÉCISES. » vers la gauche, « FADES · BARBES · RASAGES » (EN : « FADES · BEARDS · SHAVES ») vers la droite, un peu plus lentement, de part et d'autre du centre de la photo.

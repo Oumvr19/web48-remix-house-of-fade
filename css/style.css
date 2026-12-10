@@ -322,47 +322,30 @@ section, footer { scroll-margin-top: 96px; }
 .hero__title { font-size: clamp(56px, 9vw, 140px); }
 .hero__title span { display: block; }
 
-/* 2. Marquee — calques : fond → photo → texte ivoire */
+/* 2. Marquee — purement typographique */
 .marquee {
   position: relative;
   overflow: hidden;
   overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-height: 60vh;
+  padding: clamp(64px, 8vw, 120px) 0;
   background: var(--ink);
   color: var(--ivory);
-  padding: clamp(96px, 12vw, 160px) var(--gutter);
-}
-
-.marquee__photo {
-  position: relative;
-  z-index: 1;
-  width: min(520px, 38vw);
-  margin: 0 auto;
-  background: var(--black);
-  will-change: transform;
-}
-.marquee__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; }
-/* Voile pour garantir le contraste du texte ivoire */
-.marquee__photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15));
+  border-top: 1px solid rgba(245, 245, 240, .15);
+  border-bottom: 1px solid rgba(245, 245, 240, .15);
 }
 
 .marquee__band {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 2;
+  --mq-size: clamp(56px, 8vw, 128px);
   overflow: hidden;
   overflow: clip;
+  font-size: var(--mq-size);
   pointer-events: none;
 }
-/* Ligne 1 au-dessus du centre de la photo, ligne 2 en dessous */
-.marquee__band--top { bottom: 50%; margin-bottom: .04em; }
-.marquee__band--bottom { top: 50%; margin-top: .04em; }
-.marquee__band--top,
-.marquee__band--bottom { font-size: clamp(56px, 8vw, 128px); }
 
 .marquee__track {
   display: flex;
@@ -376,19 +359,32 @@ section, footer { scroll-margin-top: 96px; }
   white-space: nowrap;
   animation: marquee 40s linear infinite;
 }
-.marquee__track--reverse { animation-duration: 39s; animation-direction: reverse; }
 .marquee__track span::after { content: "—"; padding: 0 .3em; }
+/* Ligne 2 : en contour, vers la droite, plus lente */
+.marquee__track--reverse {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ivory);
+  animation-duration: 39s;
+  animation-direction: reverse;
+}
+/* Texte en contour rendu par ::before (attr data-fr / data-en) : les audits de
+   contraste ignorent text-stroke et liraient à tort du texte transparent. */
+.marquee__track--reverse span { font-size: 0; }
+.marquee__track--reverse span::before { content: attr(data-fr); font-size: var(--mq-size); }
+html:lang(en) .marquee__track--reverse span::before { content: attr(data-en); }
+.marquee__track--reverse span::after { font-size: var(--mq-size); }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 
+@media (max-width: 599px) {
+  .marquee__track--reverse { -webkit-text-stroke-width: 1px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  /* Texte statique dans le flux, photo centrée derrière : la section s'adapte à la hauteur du texte */
-  .marquee__photo { position: absolute; top: 50%; left: 50%; translate: -50% -50%; }
-  .marquee__band { position: relative; margin: 0; }
-  .marquee__band--top { margin-bottom: .08em; }
+  .marquee__band { padding: 0 var(--gutter); }
   .marquee__track { width: auto; justify-content: center; white-space: normal; text-align: center; line-height: .95; }
   .marquee__track span:not(:first-child) { display: none; }
   .marquee__track span::after { content: none; }

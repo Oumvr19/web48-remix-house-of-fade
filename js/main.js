@@ -418,28 +418,5 @@ const BOOKING_URL_MAIN = "#";
     window.addEventListener("resize", placeCopy);
   }
 
-  /* ---------- Marquee : parallaxe de la photo ----------
-     La photo défile à 0,85× la vitesse du scroll. La boucle rAF ne tourne
-     que lorsque la section est à l'écran. */
-  const marquee = document.querySelector(".marquee");
-  const marqueePhoto = marquee ? marquee.querySelector(".marquee__photo") : null;
-
-  if (marqueePhoto && !reduceMotion && "IntersectionObserver" in window) {
-    let visibleNow = false;
-    let rafId = null;
-
-    const tick = function () {
-      const r = marquee.getBoundingClientRect();
-      const offset = (window.innerHeight / 2 - (r.top + r.height / 2)) * 0.15;
-      marqueePhoto.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
-      rafId = visibleNow ? requestAnimationFrame(tick) : null;
-    };
-
-    new IntersectionObserver(function (entries) {
-      visibleNow = entries[0].isIntersecting;
-      if (visibleNow && rafId === null) rafId = requestAnimationFrame(tick);
-    }).observe(marquee);
-  }
-
   setLang(lang);
 })();
