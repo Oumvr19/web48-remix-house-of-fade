@@ -11,7 +11,7 @@ Une page de barbier pensée comme un magazine de luxe : deux couleurs (ivoire #F
 - **Hero** : « L’ART / DU / FADE » empilé, un seul bouton.
 - **Marquee** : bandeau « COUPE NETTE. LIGNES PRÉCISES. » qui défile derrière la photo.
 - **Choisis ton fade** : Taper, Low, Mid, High, Skin, du dégradé le plus bas au plus haut.
-- **Services** en collage éditorial, **Deux salons**, **Avis Google**, grand **RÉSERVER** final.
+- **Services** en index avec photo qui suit le curseur, **Deux salons** avec les numéros de rue en grand, **Avis Google**, **RÉSERVER** qui change de couleur sur la photo.
 - Bilingue FR/EN (attributs `data-fr` / `data-en`, choix mémorisé), responsive de 360 px au grand écran, accessible (contraste AA, focus visible, menu mobile au focus piégé, cibles de 44 px, `prefers-reduced-motion`).
 
 ## Stack
@@ -38,6 +38,16 @@ const BOOKING_URL_MAIN = "#";     // salon Main St
 Tant qu'un lien vaut `"#"` : Humphrey se rabat sur BOOKING_URL puis sur `tel:+15068723233`, Main St et le lien général sur BOOKING_URL puis sur la section `#salons`. Une adresse web s'ouvre dans un nouvel onglet.
 
 ## Changelog
+
+### v3 — Sections sous le hero refaites
+Le hero, la navigation, le menu mobile et le marquee ne changent pas.
+- En-tête commun à chaque section : numéro, filet, label (01 Le dégradé … 05 Prochaine étape).
+- **Choisis ton fade** : une seule colonne en dégradé et une échelle de hauteurs (Skin en haut, Taper en bas). Le dégradé et la ligne de départ glissent vers le fade choisi (`@property`), grand nom en Bodoni et description à droite. Flèches haut/bas au clavier.
+- **Services** : index typographique numéroté 01 à 05. À la souris, la photo du service suit le curseur sous le texte, comme dans le hero, et les autres lignes s'estompent. Au toucher, au clavier et avec `prefers-reduced-motion`, chaque ligne garde sa vignette. Les photos flottantes ne se chargent qu'au premier survol.
+- **Deux salons** : les numéros de rue en très grand (N° 1, N° 290), infos en liste à filets (adresse, téléphone ou autre nom, heures sur Google), Itinéraire et Réserver.
+- **Avis** : 4,8 en grand et une jauge en cinq segments qui se remplit à l'arrivée, près de 500 avis, lien vers Google.
+- **Réserver** : le grand RÉSERVER passe d'encre à ivoire sur la photo, en écho au hero (copie découpée en `clip-path`, sans JS), puis un choix de salon.
+- **Pied de page** sombre : quatre colonnes, bouton de langue, grand logo Corinthia, mention « Concept non officiel réalisé par Web48. Non affilié à House of Fade Barbershop. Photos : Unsplash. »
 
 ### v2.6 — Marquee typographique
 - Photo, voile et parallaxe retirés de la section (HTML, CSS, JS).

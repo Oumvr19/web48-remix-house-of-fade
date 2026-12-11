@@ -121,9 +121,13 @@ const BOOKING_URL_MAIN = "#";
     });
   }
 
-  /* ---------- Choisis ton fade ---------- */
+  /* ---------- Choisis ton fade : échelle de hauteurs + colonne en dégradé ---------- */
   const fades = Array.prototype.slice.call(document.querySelectorAll(".fade"));
   const desc = document.getElementById("fade-desc");
+  const stage = document.querySelector(".fades__stage");
+  const fadeInfo = document.getElementById("fade-info");
+  const fadeName = fadeInfo ? fadeInfo.querySelector(".fades__name") : null;
+  const fadeIndex = fadeInfo ? fadeInfo.querySelector(".fades__index") : null;
 
   function updateFadeDesc() {
     const active = fades.find(function (f) { return f.getAttribute("aria-pressed") === "true"; });
@@ -133,12 +137,33 @@ const BOOKING_URL_MAIN = "#";
   function selectFade(btn) {
     if (btn.getAttribute("aria-pressed") === "true") return;
     fades.forEach(function (f) { f.setAttribute("aria-pressed", String(f === btn)); });
+    if (stage) {
+      stage.style.setProperty("--fa", btn.style.getPropertyValue("--a").trim());
+      stage.style.setProperty("--fb", btn.style.getPropertyValue("--b").trim());
+    }
+    if (fadeName) fadeName.textContent = btn.querySelector(".fade__name").textContent;
+    if (fadeIndex) fadeIndex.textContent = btn.getAttribute("data-index");
     updateFadeDesc();
+    if (fadeInfo) {
+      fadeInfo.classList.remove("is-swap");
+      void fadeInfo.offsetWidth;
+      fadeInfo.classList.add("is-swap");
+    }
   }
 
-  fades.forEach(function (btn) {
+  fades.forEach(function (btn, i) {
     btn.addEventListener("click", function () { selectFade(btn); });
     btn.addEventListener("focus", function () { selectFade(btn); });
+    // Flèches haut / bas : monter ou descendre sur l'échelle
+    btn.addEventListener("keydown", function (e) {
+      let next = null;
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = fades[i - 1];
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") next = fades[i + 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
   });
 
   /* ---------- Fondu des photos ---------- */
@@ -158,6 +183,101 @@ const BOOKING_URL_MAIN = "#";
       pic.classList.add("reveal");
       io.observe(pic);
     });
+  }
+
+  /* ---------- Services : photo qui suit le curseur sur la liste ----------
+     Même idée que le hero : la photo apparaît sous le texte et glisse vers
+     le curseur. Au toucher, au clavier et avec prefers-reduced-motion,
+     chaque ligne garde sa vignette. */
+  const servicesSection = document.getElementById("services");
+  const serviceList = servicesSection ? servicesSection.querySelector(".services__list") : null;
+  const hoverMode = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+
+  if (serviceList && hoverMode.matches) {
+    const rows = Array.prototype.slice.call(serviceList.querySelectorAll(".service"));
+    const preview = document.createElement("div");
+    preview.className = "services__preview";
+    preview.setAttribute("aria-hidden", "true");
+    servicesSection.appendChild(preview);
+    let shots = [];
+
+    // Les photos ne se chargent qu'au premier survol de la liste.
+    function loadShots() {
+      if (shots.length) return;
+      shots = rows.map(function (row) {
+        const source = row.querySelector("source");
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.src = source ? source.getAttribute("srcset") : row.querySelector("img").getAttribute("src");
+        preview.appendChild(img);
+        return img;
+      });
+    }
+    serviceList.addEventListener("pointerenter", loadShots);
+
+    let target = null;
+    let pos = null;
+    let raf = null;
+    let current = -1;
+
+    function setRow(index) {
+      if (index === current) return;
+      current = index;
+      rows.forEach(function (r, i) { r.classList.toggle("is-active", i === index); });
+      shots.forEach(function (s, i) { s.classList.toggle("is-current", i === index); });
+    }
+
+    function tick() {
+      if (!pos) pos = { x: target.x, y: target.y };
+      pos.x += (target.x - pos.x) * 0.16;
+      pos.y += (target.y - pos.y) * 0.16;
+      preview.style.transform = "translate(" + pos.x.toFixed(1) + "px," + pos.y.toFixed(1) + "px)";
+      if (Math.abs(target.x - pos.x) > 0.3 || Math.abs(target.y - pos.y) > 0.3) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+
+    serviceList.addEventListener("pointermove", function (e) {
+      if (!hoverMode.matches || e.pointerType !== "mouse") return;
+      loadShots();
+      const row = e.target.closest(".service");
+      if (!row) return;
+      const s = servicesSection.getBoundingClientRect();
+      const w = preview.offsetWidth;
+      const h = preview.offsetHeight;
+      target = { x: e.clientX - s.left - w / 2, y: e.clientY - s.top - h / 2 };
+      if (!preview.classList.contains("is-on")) pos = null;
+      serviceList.classList.add("is-hovering");
+      preview.classList.add("is-on");
+      setRow(rows.indexOf(row));
+      if (raf === null) raf = requestAnimationFrame(tick);
+    });
+
+    serviceList.addEventListener("pointerleave", function () {
+      serviceList.classList.remove("is-hovering");
+      preview.classList.remove("is-on");
+      rows.forEach(function (r) { r.classList.remove("is-active"); });
+      current = -1;
+    });
+  }
+
+  /* ---------- Avis : la jauge se remplit à l'arrivée ---------- */
+  const meter = document.querySelector(".meter");
+  if (meter) {
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const mo = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          meter.classList.add("is-in");
+          mo.disconnect();
+        }
+      }, { threshold: 0.6 });
+      mo.observe(meter);
+    } else {
+      meter.classList.add("is-in");
+    }
   }
 
 
