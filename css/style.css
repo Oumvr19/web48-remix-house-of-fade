@@ -254,7 +254,7 @@ button { font: inherit; color: inherit; text-transform: inherit; letter-spacing:
 /* ---------- Sections ---------- */
 
 .section { padding: var(--pad) var(--gutter); }
-section, footer { scroll-margin-top: 96px; }
+section, footer { scroll-margin-top: var(--nav-h); }
 
 /* 1. Hero */
 .hero {
@@ -794,7 +794,7 @@ html:lang(en) .marquee__track--reverse span::before { content: attr(data-en); }
 
 @media (max-width: 640px) {
   .section__lead { font-size: 16px; }
-  .fades__stage { --h: 420px; grid-template-columns: minmax(0, 1fr) auto; row-gap: 40px; }
+  .fades__stage { --h: 420px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); row-gap: 40px; }
   .fades__info { grid-column: 1 / -1; text-align: center; }
   .fades__desc { margin: 0 auto; }
   .fades__column { width: 88px; }
